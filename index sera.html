@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seram</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Seram">
+<meta name="theme-color" content="#0d1630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1630'/%3E%3Cpath d='M32 50V30M32 34c-10 0-14-8-14-14 8 0 14 4 14 14zm0-4c0-10 6-14 14-14 0 6-4 14-14 14z' stroke='%233fd17a' stroke-width='4' fill='%233fd17a' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0d1630;--card:#16224a;--ink:#eef3ff;--mute:#9fb0d6;--ice:#6fd6ff;--warm:#ff9a3c;--ok:#3fd17a;--bad:#ff5a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px);max-width:560px}
+h2{font-size:17px;margin:26px 0 10px}
+button,input{font:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:600;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+a{color:var(--ice)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.top b{font-size:22px}
+.top span{color:var(--mute);font-size:13px;text-align:end}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-inline-end:6px;vertical-align:middle}
+.dot.off{background:var(--bad)}
+.hero{border-radius:24px;padding:22px;background:linear-gradient(160deg,#1c2f66,#16224a)}
+.hero p{margin:0;color:var(--mute)}
+.big{font-size:76px;font-weight:700;line-height:1;margin:6px 0 4px;letter-spacing:-2px}
+.big small{font-size:32px;font-weight:500}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.row div{background:#0f1a3acc;border-radius:14px;padding:10px}
+.row b{display:block;font-size:20px}
+.row span{font-size:12.5px;color:var(--mute)}
+.state{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px;background:#0f3a26;color:#8ff0b8}
+.state.bad{background:#4a1612;color:#ffb3ab}
+.warn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#4a3412;color:#ffd9a0;font-size:14px}
+.al{display:grid;gap:10px}
+.a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid transparent}
+.a i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:22px;background:#0f1a3a}
+.a b{display:block}
+.a span{color:var(--mute);font-size:13.5px}
+.a em{font-style:normal;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:#0f3a26;color:#8ff0b8}
+.a.on{border-color:var(--bad)}
+.a.on em{background:#4a1612;color:#ffb3ab}
+.chart{background:var(--card);border-radius:18px;padding:12px}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg button{flex:1;background:#0f1a3a;color:var(--mute);min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ice);color:#06203a}
+.chart svg{display:block;width:100%;height:200px}
+.card{background:var(--card);border-radius:18px;padding:16px}
+.card p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.card p b{color:var(--ink)}
+.cmd{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#0f1a3a;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.cmd code{color:#ffcf3a;font-size:15px;overflow-wrap:anywhere}
+.cmd button{min-height:36px;background:#2c4677;color:var(--ink);padding:0 12px;font-size:14px;flex:none}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--ice);color:#06203a;font-weight:700;text-decoration:none;padding:0 16px;margin-top:4px}
+ol{margin:0 0 6px;padding-inline-start:20px;color:var(--mute);font-size:14.5px}
+ol li{margin-bottom:6px}
+details{margin-top:26px;background:var(--card);border-radius:18px;padding:14px 16px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+label{display:block;margin-top:12px;color:var(--mute);font-size:14px}
+input{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #2c4677;background:#0f1a3a;color:var(--ink);font-size:16px}
+.save{background:var(--ok);color:#06231a;margin-top:12px}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="top"><b>Seram</b><span id="upd"><span class="dot off" id="dot"></span>Bağlanıyor…</span></div>
+
+<section class="hero">
+  <p>Şu an seranın içi</p>
+  <div class="big"><span id="t">--</span><small> °C</small></div>
+  <div id="st" class="state">Yükleniyor…</div>
+  <div class="row">
+    <div><b id="h">--</b><span>Nem</span></div>
+    <div><b id="mn">--</b><span>24 saatte en düşük</span></div>
+    <div><b id="mx">--</b><span>24 saatte en yüksek</span></div>
+  </div>
+  <div class="warn" id="off" hidden></div>
+</section>
+
+<h2>Uyarılar</h2>
+<div class="al" id="al"></div>
+
+<h2>Son 24 saat</h2>
+<div class="chart">
+  <div class="seg"><button type="button" id="gT" aria-pressed="true">Sıcaklık</button><button type="button" id="gH" aria-pressed="false">Nem</button></div>
+  <svg id="ch" role="img" aria-label="Son 24 saatin grafiği"></svg>
+</div>
+
+<h2>Telegram</h2>
+<div class="card">
+  <p>Uyarılar telefonuna Telegram'dan kendiliğinden gelir. Bota şu komutları da yazabilirsin:</p>
+  <div class="cmd"><code>/durum</code><span style="color:var(--mute);font-size:13px">anlık değerler</span></div>
+  <div class="cmd"><code>/grafik</code><span style="color:var(--mute);font-size:13px">24 saat grafiği</span></div>
+  <div class="cmd"><code>/wifi</code><span style="color:var(--mute);font-size:13px">Wi-Fi'ı gör ya da değiştir</span></div>
+  <a class="go" id="tg" href="https://t.me/Hamzaserabot">Botu aç</a>
+</div>
+
+<h2>Wi-Fi değiştir</h2>
+<div class="card">
+  <p><b>Sera hâlâ internete bağlıyken</b> (örneğin modemi değiştirmeden önce) Telegram'dan yeni ağı söyle. Kart yeniden başlar, yeni ağa bağlanamazsa eski ağa geri döner.</p>
+  <label for="wa">Yeni ağın adı</label>
+  <input id="wa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Örnek: Kamp-WiFi">
+  <label for="ws">Şifresi (şifresizse boş bırak)</label>
+  <input id="ws" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="cmd" style="margin-top:12px"><code id="wcmd">/wifi Kamp-WiFi</code><button type="button" id="wcp">Kopyala</button></div>
+  <p style="margin-top:4px">Kopyalayıp bota gönder. Şifren sadece senin Telegram sohbetinde kalır.</p>
+  <p style="margin-top:16px"><b>Sera internete bağlanamıyorsa</b> (eski ağ kapandıysa) kart kendi ağını açar:</p>
+  <ol>
+    <li>Seranın yanındayken telefonda Wi-Fi'dan <b>Sera-Kurulum</b> ağına bağlan.</li>
+    <li>Tarayıcıda <b>192.168.4.1/wifi</b> adresini aç.</li>
+    <li>Listeden yeni ağı seç, şifresini yaz, <b>Kaydet</b>'e bas.</li>
+  </ol>
+</div>
+
+<details>
+  <summary>Ayarlar</summary>
+  <label for="cid">ThingSpeak kanal numarası</label>
+  <input id="cid" inputmode="numeric">
+  <label for="key">Okuma anahtarı (Read API Key)</label>
+  <input id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button type="button" class="save" id="sv">Kaydet</button>
+</details>
+<p class="foot">Veriler kartın 20 saniyede bir ThingSpeak'e gönderdiği ölçümlerden gelir. Sayfa kendini yeniler. iPhone'da Paylaş → Ana Ekrana Ekle ile uygulama gibi açabilirsin.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const VARSAYILAN={cid:'3624607',key:'YYRZ9V10D9RSW1I0'};
+const SINIR={don:4,sicak:30,nem:90};
+let ayar={...VARSAYILAN};
+try{const s=JSON.parse(localStorage.getItem('seramAyar')||'null');if(s&&s.cid)ayar=s}catch(e){}
+$('cid').value=ayar.cid;$('key').value=ayar.key;
+$('sv').onclick=()=>{ayar={cid:$('cid').value.trim(),key:$('key').value.trim()};try{localStorage.setItem('seramAyar',JSON.stringify(ayar))}catch(e){}son();gecmis()};
+
+let S={t:null,h:null,zaman:null},G=[],alan='t';
+const api=(yol,q)=>`https://api.thingspeak.com/channels/${encodeURIComponent(ayar.cid)}/${yol}?${ayar.key?'api_key='+encodeURIComponent(ayar.key)+'&':''}${q||''}`;
+const sayi=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
+const f1=v=>v==null?'--':v.toFixed(1);
+
+const A=[
+  {k:'don',ic:'❄',n:'Don',d:`${SINIR.don} °C altına inince`,test:s=>s.t!=null&&s.t<SINIR.don},
+  {k:'sicak',ic:'☀',n:'Aşırı sıcak',d:`${SINIR.sicak} °C üstüne çıkınca`,test:s=>s.t!=null&&s.t>SINIR.sicak},
+  {k:'nem',ic:'💧',n:'Yüksek nem',d:`%${SINIR.nem} üstüne çıkınca`,test:s=>s.h!=null&&s.h>SINIR.nem}
+];
+
+function ciz(){
+  $('t').textContent=f1(S.t);$('h').textContent=S.h==null?'--':'%'+Math.round(S.h);
+  const tt=G.map(g=>g.t).filter(v=>v!=null);
+  $('mn').textContent=tt.length?Math.min(...tt).toFixed(1)+'°':'--';
+  $('mx').textContent=tt.length?Math.max(...tt).toFixed(1)+'°':'--';
+  const aktif=A.filter(a=>a.test(S));
+  const st=$('st');st.className='state'+(aktif.length?' bad':'');
+  st.textContent=S.t==null?'Veri bekleniyor':aktif.length?aktif.map(a=>a.n).join(', ')+' uyarısı!':'Her şey yolunda';
+  $('al').innerHTML=A.map(a=>{const on=a.test(S);return `<div class="a${on?' on':''}"><i>${a.ic}</i><div><b>${a.n}</b><span>${a.d}</span></div><em>${on?'UYARI':'Normal'}</em></div>`}).join('');
+  const dk=S.zaman?(Date.now()-S.zaman)/60000:null;
+  const cevrim=dk!=null&&dk<3;
+  $('dot').className='dot'+(cevrim?'':' off');
+  $('upd').lastChild.textContent=S.zaman?(cevrim?'Canlı · ':'Son veri · ')+new Date(S.zaman).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'Veri yok';
+  const off=$('off');
+  if(S.zaman&&!cevrim){off.hidden=false;off.textContent=`Kart ${Math.round(dk)} dakikadır veri göndermiyor. Elektriği ya da Wi-Fi'ı kesilmiş olabilir.`}else off.hidden=true;
+  grafik();
+}
+
+function grafik(){
+  const svg=$('ch'),w=svg.clientWidth||320,h=200,pl=34,pb=22;
+  const nok=G.filter(g=>g[alan]!=null);
+  if(nok.length<2){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#9fb0d6" font-size="13">Grafik için veri birikiyor…</text>`;return}
+  const v=nok.map(g=>g[alan]);
+  let lo=Math.min(...v),hi=Math.max(...v);
+  if(alan==='t'){lo=Math.min(lo,SINIR.don)-2;hi=hi+2}else{lo=Math.max(0,lo-5);hi=Math.min(100,hi+5)}
+  const t0=Date.now()-864e5,t1=Date.now();
+  const X=z=>pl+(w-pl-6)*(z-t0)/(t1-t0),Y=x=>(h-pb)-(h-pb-8)*(x-lo)/((hi-lo)||1);
+  const adim=alan==='t'?5:10;let s='';
+  for(let k=Math.ceil(lo/adim)*adim;k<=hi;k+=adim)s+=`<line x1="${pl}" x2="${w}" y1="${Y(k)}" y2="${Y(k)}" stroke="#ffffff14"/><text x="${pl-6}" y="${Y(k)+4}" text-anchor="end" fill="#9fb0d6" font-size="11">${k}${alan==='t'?'°':'%'}</text>`;
+  if(alan==='t'){s+=`<line x1="${pl}" x2="${w}" y1="${Y(SINIR.don)}" y2="${Y(SINIR.don)}" stroke="#6fd6ff88" stroke-dasharray="4 4"/>`;if(SINIR.sicak<hi)s+=`<line x1="${pl}" x2="${w}" y1="${Y(SINIR.sicak)}" y2="${Y(SINIR.sicak)}" stroke="#ff9a3c88" stroke-dasharray="4 4"/>`}
+  const renk=alan==='t'?'#6fd6ff':'#3fd17a';
+  const p=nok.map(g=>X(g.z).toFixed(1)+','+Y(g[alan]).toFixed(1)).join(' ');
+  s+=`<polygon points="${X(nok[0].z)},${h-pb} ${p} ${X(nok[nok.length-1].z)},${h-pb}" fill="${renk}22"/><polyline points="${p}" fill="none" stroke="${renk}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  [[t0,'24 sa önce','start'],[t0+432e5,'12 sa','middle'],[t1,'şimdi','end']].forEach(([z,l,a])=>s+=`<text x="${X(z)}" y="${h-5}" text-anchor="${a}" fill="#9fb0d6" font-size="11">${l}</text>`);
+  svg.innerHTML=s;
+}
+
+async function son(){
+  try{
+    const r=await fetch(api('feeds/last.json'),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    if(j&&j.created_at){S={t:sayi(j.field1),h:sayi(j.field2),zaman:Date.parse(j.created_at)}}
+  }catch(e){$('upd').lastChild.textContent='İnternet yok ya da ayar hatalı'}
+  ciz();
+}
+async function gecmis(){
+  try{
+    const r=await fetch(api('feeds.json','days=1&average=10'),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    G=(j.feeds||[]).map(f=>({z:Date.parse(f.created_at),t:sayi(f.field1),h:sayi(f.field2)})).filter(g=>g.t!=null||g.h!=null);
+  }catch(e){}
+  ciz();
+}
+
+$('gT').onclick=()=>{alan='t';$('gT').setAttribute('aria-pressed','true');$('gH').setAttribute('aria-pressed','false');grafik()};
+$('gH').onclick=()=>{alan='h';$('gH').setAttribute('aria-pressed','true');$('gT').setAttribute('aria-pressed','false');grafik()};
+
+function komut(){const a=$('wa').value.trim()||'Kamp-WiFi',s=$('ws').value;$('wcmd').textContent='/wifi '+a+(s?' | '+s:'')}
+$('wa').oninput=komut;$('ws').oninput=komut;
+$('wcp').onclick=async()=>{try{await navigator.clipboard.writeText($('wcmd').textContent);$('wcp').textContent='Kopyalandı'}catch(e){$('wcp').textContent='Elle kopyala'}setTimeout(()=>$('wcp').textContent='Kopyala',2000)};
+
+const ro=new ResizeObserver(grafik);ro.observe($('ch'));
+son();gecmis();
+setInterval(son,20000);setInterval(gecmis,300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){son();gecmis()}});
+}
+</script>
+</body>
+</html>
