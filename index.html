@@ -180,7 +180,11 @@ function grafik(){
   const renk=alan==='t'?'#6fd6ff':'#3fd17a';
   const p=nok.map(g=>X(g.z).toFixed(1)+','+Y(g[alan]).toFixed(1)).join(' ');
   s+=`<polygon points="${X(nok[0].z)},${h-pb} ${p} ${X(nok[nok.length-1].z)},${h-pb}" fill="${renk}22"/><polyline points="${p}" fill="none" stroke="${renk}" stroke-width="2.5" stroke-linejoin="round"/>`;
-  [[t0,'24 sa önce','start'],[t0+432e5,'12 sa','middle'],[t1,'şimdi','end']].forEach(([z,l,a])=>s+=`<text x="${X(z)}" y="${h-5}" text-anchor="${a}" fill="#9fb0d6" font-size="11">${l}</text>`);
+  const saat=z=>new Date(z).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  const ilkS=new Date(t0);ilkS.setMinutes(0,0,0);ilkS.setHours(ilkS.getHours()+1);
+  const aralik=w<420?6:3;
+  for(let z=ilkS.getTime();z<t1-36e5;z+=36e5){const d=new Date(z);if(d.getHours()%aralik)continue;const x=X(z);s+=`<line x1="${x}" x2="${x}" y1="8" y2="${h-pb}" stroke="#ffffff0d"/><text x="${x}" y="${h-5}" text-anchor="middle" fill="#9fb0d6" font-size="11">${saat(z)}</text>`}
+  s+=`<text x="${X(t1)}" y="${h-5}" text-anchor="end" fill="#eef3ff" font-size="11">şimdi</text>`;
   svg.innerHTML=s;
 }
 
